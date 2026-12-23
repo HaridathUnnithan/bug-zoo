@@ -1,0 +1,13 @@
+[project]
+name = "bug-zoo"
+version = "1.0.0"
+description = "A small online shop library: carts, coupons, orders and invoices"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.coverage.run]
+source = ["shop"]
+relative_files = true
