@@ -40,7 +40,7 @@ class Cart:
     def apply_coupon(self, code):
         """Apply a coupon code. Returns True if it was accepted, False if not."""
         code = normalize_code(code)
-        if not is_known_coupon(code):
+        if not is_known_coupon(code) or code in self.coupons:
             return False
         self.coupons.append(code)
         return True
