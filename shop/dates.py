@@ -13,7 +13,7 @@ def format_timestamp(moment):
 
 def order_date(placed_at):
     """Return the calendar date of an order, as printed on its invoice."""
-    return placed_at.date()
+    return placed_at.astimezone(IST).date()
 
 
 def return_deadline(placed_at):
