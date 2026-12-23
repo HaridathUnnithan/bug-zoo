@@ -61,9 +61,11 @@ class Cart:
     def summary(self):
         """The figures shown in the box at the top of the cart page."""
         count = sum(item.quantity for item in self.items)
+        subtotal = self.subtotal()
+        avg_price = to_money(subtotal / count) if count > 0 else Decimal("0.00")
         return {
             "item_count": count,
-            "subtotal": to_money(self.subtotal()),
-            "average_item_price": to_money(self.subtotal() / count),
+            "subtotal": to_money(subtotal),
+            "average_item_price": avg_price,
             "total": self.total(),
         }
