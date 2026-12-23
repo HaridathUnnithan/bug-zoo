@@ -16,7 +16,7 @@ class Hold:
 def start_hold(sku, now=None):
     """Keep an item aside for ten minutes, starting now."""
     now = time.time() if now is None else now
-    return Hold(sku, round(now * TICKS_PER_SECOND))
+    return Hold(sku, int(now * TICKS_PER_SECOND))
 
 
 def is_active(hold, now=None):
